@@ -146,6 +146,10 @@ interface mwHookInstance {
 
 interface MwMessage {
 	/**
+	 * Check if message is disabled
+	 */
+	isDisabled(): boolean;
+	/**
 	 * Parse the wikitext message into HTML.
 	 * Requires jqueryMsg to be useful.
 	 */
