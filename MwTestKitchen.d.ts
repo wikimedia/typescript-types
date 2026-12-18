@@ -1,5 +1,6 @@
 interface TestKitchenExperiment {
 	getAssignedGroup(): string|null;
+	use( instrument: UnsampledInstrument ): UnsampledInstrument;
 	isAssignedGroup( ...groups: string[] ): boolean;
 	send(
 		action: string,
