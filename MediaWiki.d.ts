@@ -415,7 +415,7 @@ interface MediaWiki {
 	 */
 	now(): number,
 
-	requestIdleCallback( callback: Function ): number|void;
+	requestIdleCallback( callback: ( deadline: IdleDeadline ) => void, options?: IdleRequestOptions ): number;
 
 	template: MwTemplate;
 	/**
