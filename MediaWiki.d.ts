@@ -117,6 +117,30 @@ interface MwCookie {
 	set( cookieName: string, value: string|null, options?: MwCookieOptions ): void;
 }
 
+interface MwLanguageMonth {
+	name: string[];
+	genitive: string[];
+	abbrev: string[];
+	key: MwLanguageMonth;
+}
+
+interface MwLanguageForms {
+}
+
+interface MwLanguage {
+	months: MwLanguageMonth[];
+	bcp47( languageTag: string ): string;
+	convertGrammar( word: string, form: string ): string;
+	convertNumber( num: number, integer?: boolean ): number|string;
+	convertPlural( count: number, forms: MwLanguageForms[], explicitPluralForms?: Object ): string;
+	gender( gender: string, forms: MwLanguageForms[] ): string;
+	getData( langCode: string, dataKey: string ): any;
+	getFallbackLanguageChain(): string[];
+	getFallbackLanguages(): string[];
+	listToText( list: string[] ): string;
+	setData( langCode: string, dataKey: string, value: any ): void;
+}
+
 interface MwUri {
 	extend( parameters: object ): object;
 	new ( uri?: Object|string, options?: Object|boolean ): MwUri;
@@ -237,6 +261,7 @@ interface MwMap {
 
 interface MediaWiki {
 	cookie: MwCookie,
+	language: MwLanguage,
 	Map: MwMap,
 	storage: MwStorage,
 	echo?: MwEcho,
