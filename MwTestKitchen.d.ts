@@ -27,7 +27,7 @@ interface MwTestKitchen {
 	clearExperimentOverrides(): void;
 	getAssignments(): Record<string, string>;
 	overrideExperimentGroup: ( experimentName: string, groupName: string ) => void;
-	getExperiment: ( experimentName: string ) => TestKitchenExperiment;
+	getExperiment: ( experimentName: string ) => Promise<TestKitchenExperiment>;
 	getExperimentsByPrefix: ( experimentNamePrefix: string ) => TestKitchenExperiment[];
 	getInstrument: () => UnsampledInstrument;
 }
